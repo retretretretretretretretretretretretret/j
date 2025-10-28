@@ -6,7 +6,7 @@ public class Main {
             new Car(3, "t", "t200", 2018, "Blue", 180.0, "C333CC")
         };
 
-        Car[] t = getCarByBrend(cars, "t");
+        Car[] t = getCarByBrendAndYearOperational(cars, "t", 8);
         System.out.println("t count: " + t.length);
     }
 
@@ -15,6 +15,18 @@ public class Main {
         for (Car c : cars) {
             if (c.getBrand().equalsIgnoreCase(brend)) {
                 list.add(c);
+            }
+        }
+        return list.toArray(new Car[0]);
+    }
+
+    public static Car[] getCarByBrendAndYearOperational(Car[] cars, String brend, int years) {
+        int curYear = java.time.Year.now().getValue();
+        java.util.List<Car> list = new java.util.ArrayList<>();
+        for (Car c : cars) {
+            int age = curYear - c.getYear();
+            if (c.getBrand().equalsIgnoreCase(brend) && age > years) {
+		list.add(c);
             }
         }
         return list.toArray(new Car[0]);
